@@ -4,7 +4,7 @@ A gamified productivity web app that helps users stay consistent, focused, and d
 
 ---
 
-## Introduction 
+## Introduction
 
 FocusForge is designed to make productivity engaging instead of stressful.  
 Rather than using a basic to-do list, the app motivates users through visual rewards and focus tools.
@@ -16,27 +16,21 @@ This project helped me practice:
 - Designing motivational user experiences
 
 ---
-## Demo Video
-
-- Watch the complete project walkthrough here  
-- Demonstrates task completion, Pomodoro focus sessions, and garden growth  
-- Shows how study logs track daily learning progress
-
-<video src="" controls width="600"></video> 
-
---
-
-## Technologies Used 
+## Technologies Used
 
 - **HTML** – Structure and components  
 - **CSS**  – Layout and styling  
 - **JavaScript** – App logic & interactivity  
-- **Firebase** – Database & hosting  
-- **Firestore** – Storing tasks and progress  
+- **Firebase Authentication** – Sign-up, sign-in and Google sign-in  
+- **Cloud Firestore** – Storing tasks, sessions and progress  
+- **Python (FastAPI)** – Backend for the Intelligence layer  
+- **pandas, scikit-learn, SciPy** – Statistics and modelling  
+- **Sentence-Transformers, FSRS** – Topic grouping and revision scheduling  
+- **Netlify and Render** – Hosting for the frontend and the backend  
 
 ---
 
-## Features 
+## Features
 
 ### Garden Growth System
 - Completing tasks grows plants and flowers
@@ -46,7 +40,7 @@ This project helped me practice:
 ### Pomodoro Focus Timer
 - Structured focus sessions for deep work
 - Break reminders to avoid burnout
-- Improvest concentration and productivity
+- Improves concentration and productivity
 
 ### Study Logs
 - Write daily study reflections
@@ -64,46 +58,58 @@ This project helped me practice:
 
 ---
 
-## How It Works 
+## How It Works
 
-1. Add your daily tasks  
-2. Start a Pomodoro focus session  
-3. Complete tasks and stay consistent  
-4. Log what you studied for the day  
-5. Watch your garden grow as progress improves 🌱  
+1. Sign up or sign in (email or Google)  
+2. Add your daily tasks  
+3. Start a Pomodoro focus session. Finished and stopped-early sessions are both recorded  
+4. After a session, write a short reflection and rate your confidence  
+5. Complete your tasks to grow your garden 🌱  
+6. Open the **Intelligence** page to see when your sessions get completed, which topics you struggled with, and what to revise next  
+7. Rate how well you recalled a topic, and accept or dismiss the suggested revision sessions  
 
 ---
 
 ## What I Learned :)
 
 - Designing systems that encourage habit formation  
-- Implementing productivity techniques in real apps  
-- Managing real-time data using Firebase  
-- Structuring apps for user engagement  
-- Building motivational and consistent user experiences  
+- Recording failures as well as successes, so a completion rate means something  
+- Building a Python backend that verifies Firebase sign-in tokens and keeps each user's data separate  
+- Using statistics (confidence intervals, significance tests) and simple models without over-claiming  
+- Reading free-text reflections with rule-based NLP and grouping related topics with embeddings  
+- Scheduling revisions with spaced repetition (FSRS)  
+- Writing Firestore security rules and testing them, along with backend and browser tests  
+- Deploying a static frontend and a Python API on separate hosts  
 
 ---
 
 ## How to Run the Project
 
+The frontend is static files, so it needs no build step.
+
 1. Clone the repository:
-  git clone https://github.com/your-username/focusforge.git
-2.open the project folder:
-  cd focusforge
-3.Install dependencies
-  npm install
-4.Start the development server
-  npm run dev
-5.Open in your browser
-
-
+   ```
+   git clone https://github.com/hxlatte/focusforge.git
+   cd focusforge
+   ```
+2. Serve the frontend:
+   ```
+   python -m http.server 5504 --bind 127.0.0.1
+   ```
+3. Open http://127.0.0.1:5504 in your browser and sign up.
+4. (Optional, for the Intelligence page) start the backend. It needs a Firebase service-account key; see [`backend/README.md`](backend/README.md).
+   ```
+   cd backend
+   pip install -r requirements.txt
+   uvicorn app.main:app --port 8000
+   ```
 
 ---
 
-## Future Improvements 
+## Future Improvements
 
 - Introducing achievement badges and rewards  
-- Providing AI-based productivity insights  
+- Measuring whether the Intelligence recommendations actually help  
 - Improving mobile responsiveness  
 - Adding customizable themes and garden styles
 
@@ -119,4 +125,4 @@ in the **Intelligence** page and nothing is added to your tasks unless you accep
 * Honest by design: it explains when there is not enough data, separates observed patterns from model
   predictions, and shows the evidence (your own sentences) behind every insight.
 * Setup and architecture: [`backend/README.md`](backend/README.md). Evaluation, with limits: [`docs/EVALUATION.md`](docs/EVALUATION.md).
-* Run locally: `cd backend && pip install -r requirements.txt && uvicorn app.main:app --port 8000`.
+* Run locally: see *How to Run the Project* above.
